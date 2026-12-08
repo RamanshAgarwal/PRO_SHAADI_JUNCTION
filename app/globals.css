@@ -1,0 +1,793 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SHAADI JUNCTION — DESIGN TOKENS
+   Single source for colour, type, spacing, radius, shadow and motion.
+   HEX/RGB/CMYK equivalents are documented in brand/brand-guide.md.
+   ========================================================================== */
+
+@theme {
+  /* ---- Colour: neutrals ------------------------------------------------- */
+  --color-ivory: #fbf7f0;          /* page background */
+  --color-pearl: #f5eee3;          /* alternate section background */
+  --color-champagne: #ead9bf;      /* soft surfaces, dividers on dark */
+  --color-champagne-deep: #d6bf9a; /* borders, illustration mid-tones */
+
+  /* ---- Colour: brand ---------------------------------------------------- */
+  --color-rose: #c4948c;           /* muted rose — accents, illustration */
+  --color-rose-soft: #ecd8d1;      /* rose wash surfaces */
+  --color-burgundy: #6e1f30;       /* primary brand colour, CTAs */
+  --color-burgundy-deep: #4c1421;  /* hover / pressed, dark sections */
+  --color-burgundy-ink: #2b0a13;   /* deepest — footer, overlays */
+
+  /* ---- Colour: restrained metallic ------------------------------------- */
+  --color-gold: #b08d57;           /* decorative only (rules, ornaments, icons) */
+  --color-gold-light: #d4b98a;     /* gold on dark backgrounds */
+  --color-gold-deep: #85652f;      /* gold text on light — WCAG AA (≥4.5:1 on ivory) */
+
+  /* ---- Colour: typography ---------------------------------------------- */
+  --color-ink: #24191b;            /* headings & body on light (≈15:1 on ivory) */
+  --color-ink-muted: #5c5052;      /* secondary text (≈7:1 on ivory) */
+  --color-ink-subtle: #7a6c6e;     /* captions, meta (≈4.9:1 on ivory) */
+
+  /* ---- Colour: feedback ------------------------------------------------- */
+  --color-success: #2f6b4f;
+  --color-error: #a3271f;
+
+  /* ---- Typography ------------------------------------------------------- */
+  /* --font-cormorant / --font-manrope are injected by next/font (app/fonts.ts) */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, "Segoe UI", Arial, sans-serif;
+
+  /* Fluid editorial scale: 360px → 1280px viewport */
+  --text-display: clamp(2.75rem, 1.6rem + 5.1vw, 5.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.015em;
+  --text-h1: clamp(2.375rem, 1.6rem + 3.4vw, 4.25rem);
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h2: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+  --text-h3--line-height: 1.18;
+  --text-h4: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-h4--line-height: 1.3;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.65;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.22em;
+
+  /* ---- Spacing ---------------------------------------------------------- */
+  --spacing-section: clamp(4.5rem, 3rem + 6.5vw, 8.5rem);
+  --spacing-section-sm: clamp(3rem, 2.2rem + 3.5vw, 5.25rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2.2vw, 2.5rem);
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --container-content: 76rem;   /* 1216px max content width */
+  --container-prose: 42rem;     /* comfortable reading measure */
+
+  /* ---- Radius ----------------------------------------------------------- */
+  --radius-soft: 0.375rem;
+  --radius-card: 0.75rem;
+  --radius-arch: 999px 999px 0.75rem 0.75rem; /* signature mandap arch */
+
+  /* ---- Shadow (warm-tinted, never grey) --------------------------------- */
+  --shadow-soft: 0 1px 2px rgb(76 20 33 / 0.05), 0 8px 24px -12px rgb(76 20 33 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(76 20 33 / 0.06), 0 22px 48px -20px rgb(76 20 33 / 0.28);
+
+  /* ---- Motion Design System Tokens ("Silk & Mandap") -------------------- */
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-veil: cubic-bezier(0.33, 1, 0.68, 1);
+  --duration-quick: 180ms;
+  --duration-base: 340ms;
+  --duration-slow: 680ms;
+  --duration-editorial: 900ms;
+  --duration-cinema: 1150ms;
+  --reveal-y: 42px;
+  --reveal-x: 36px;
+  --stagger-step: 80ms;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Leaves room for the sticky header when jumping to anchors. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip; /* safety net — layouts must not overflow regardless */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-burgundy);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+
+@utility container-content {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+@utility tap-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ==========================================================================
+   ART-DIRECTED PLACEHOLDER SURFACES (PhotoFrame without a photograph)
+   Layered: soft light bloom → jaali dot lattice → tonal gradient.
+   Pure CSS, no image requests.
+   ========================================================================== */
+
+@layer components {
+  .art-dusk,
+  .art-night,
+  .art-blush,
+  .art-champagne {
+    background-size:
+      100% 100%,
+      18px 18px,
+      100% 100%;
+  }
+
+  .art-dusk {
+    background-image:
+      radial-gradient(120% 70% at 50% 0%, rgb(236 216 209 / 0.38), transparent 60%),
+      radial-gradient(circle at 1px 1px, rgb(212 185 138 / 0.16) 1px, transparent 1.2px),
+      linear-gradient(170deg, #9a4a52 0%, var(--color-burgundy) 46%, var(--color-burgundy-deep) 100%);
+  }
+
+  .art-night {
+    background-image:
+      radial-gradient(90% 60% at 50% 100%, rgb(212 185 138 / 0.3), transparent 65%),
+      radial-gradient(circle at 1px 1px, rgb(212 185 138 / 0.13) 1px, transparent 1.2px),
+      linear-gradient(180deg, var(--color-burgundy-ink) 0%, var(--color-burgundy-deep) 100%);
+  }
+
+  .art-blush {
+    background-image:
+      radial-gradient(110% 70% at 30% 0%, rgb(255 255 255 / 0.65), transparent 60%),
+      radial-gradient(circle at 1px 1px, rgb(110 31 48 / 0.08) 1px, transparent 1.2px),
+      linear-gradient(165deg, #f6e7e1 0%, var(--color-rose-soft) 50%, #dfb9b0 100%);
+  }
+
+  .art-champagne {
+    background-image:
+      radial-gradient(110% 70% at 70% 0%, rgb(255 255 255 / 0.7), transparent 60%),
+      radial-gradient(circle at 1px 1px, rgb(133 101 47 / 0.1) 1px, transparent 1.2px),
+      linear-gradient(165deg, var(--color-pearl) 0%, var(--color-champagne) 55%, var(--color-champagne-deep) 100%);
+  }
+}
+
+/* ==========================================================================
+   LEGAL PROSE (Privacy Policy)
+   ========================================================================== */
+
+@layer components {
+  .prose-legal {
+    color: var(--color-ink-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .prose-legal h2 {
+    margin-top: 3.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgb(214 191 154 / 0.6);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    color: var(--color-ink);
+    scroll-margin-top: 6.5rem;
+  }
+  .prose-legal h2:first-child {
+    margin-top: 0;
+  }
+  .prose-legal h3 {
+    margin-top: 1.75rem;
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    color: var(--color-ink);
+  }
+  .prose-legal p,
+  .prose-legal ul {
+    margin-top: 1rem;
+  }
+  .prose-legal ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-legal li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .prose-legal li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.75em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border: 1px solid var(--color-gold);
+    transform: rotate(45deg);
+  }
+  .prose-legal strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .prose-legal a {
+    color: var(--color-burgundy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   MOBILE MENU — native <dialog> slide-in (CSS only)
+   ========================================================================== */
+
+.mobile-menu {
+  transform: translateX(100%);
+  transition:
+    transform var(--duration-base) var(--ease-elegant),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.mobile-menu[open] {
+  transform: translateX(0);
+}
+
+@starting-style {
+  .mobile-menu[open] {
+    transform: translateX(100%);
+  }
+}
+
+.mobile-menu::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--duration-base) var(--ease-elegant),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.mobile-menu[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .mobile-menu[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   SHAADI JUNCTION — CINEMATIC MOTION LANGUAGE ("Silk & Mandap")
+   GPU-composited only (transform, opacity, clip-path).
+   Zero content-visibility conflicts; strictly respects prefers-reduced-motion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sj-enter {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes sj-line-rise {
+    from {
+      opacity: 0;
+      transform: translateY(110%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes sj-veil-lift {
+    from {
+      opacity: 0.25;
+      clip-path: inset(18% 0 0 0);
+      transform: scale(1.08);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0% 0 0 0);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes sj-curtain-out {
+    0% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    55% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-16px);
+      visibility: hidden;
+    }
+  }
+
+  @keyframes sj-scroll-cue {
+    0%, 100% {
+      transform: translateY(0);
+      opacity: 0.45;
+    }
+    50% {
+      transform: translateY(8px);
+      opacity: 1;
+    }
+  }
+
+  .hero-enter {
+    animation: sj-enter 820ms var(--ease-elegant) 220ms both;
+  }
+
+  .hero-enter-1 {
+    animation: sj-enter 820ms var(--ease-elegant) 320ms both;
+  }
+
+  .hero-enter-2 {
+    animation: sj-enter 820ms var(--ease-elegant) 460ms both;
+  }
+
+  .hero-enter-3 {
+    animation: sj-enter 820ms var(--ease-elegant) 580ms both;
+  }
+
+  .hero-enter-4 {
+    animation: sj-enter 820ms var(--ease-elegant) 680ms both;
+  }
+
+  .hero-line {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .hero-line > span {
+    display: inline-block;
+    animation: sj-line-rise 920ms var(--ease-elegant) both;
+  }
+
+  .hero-veil {
+    animation: sj-veil-lift 1150ms var(--ease-elegant) 180ms both;
+  }
+
+  @keyframes sj-curtain-left {
+    0%, 42% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-102%);
+    }
+  }
+
+  @keyframes sj-curtain-right {
+    0%, 42% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(102%);
+    }
+  }
+
+  @keyframes sj-curtain-emblem {
+    0% {
+      opacity: 0;
+      transform: scale(0.94) translateY(8px);
+    }
+    28% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    52% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.04) translateY(-10px);
+    }
+  }
+
+  @keyframes sj-route-silk {
+    0% {
+      opacity: 0.92;
+      transform: scaleY(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes sj-page-arrive {
+    from {
+      opacity: 0.72;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes sj-ken-burns {
+    0% {
+      transform: scale(1.1) translate3d(0, 0, 0);
+    }
+    50% {
+      transform: scale(1.03) translate3d(-1.2%, -0.8%, 0);
+    }
+    100% {
+      transform: scale(1.1) translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes sj-ember-float {
+    0% {
+      transform: translate3d(0, 18px, 0) scale(0.7);
+      opacity: 0;
+    }
+    20% {
+      opacity: var(--ember-opacity, 0.75);
+    }
+    80% {
+      opacity: var(--ember-opacity, 0.55);
+    }
+    100% {
+      transform: translate3d(var(--ember-drift, 18px), -110px, 0) scale(1.15);
+      opacity: 0;
+    }
+  }
+
+  @keyframes sj-gold-shimmer {
+    0% {
+      background-position: 180% center;
+    }
+    100% {
+      background-position: -80% center;
+    }
+  }
+
+  @keyframes sj-light-ray {
+    0%, 100% {
+      opacity: 0.22;
+      transform: translate3d(-2%, 0, 0) rotate(-14deg);
+    }
+    50% {
+      opacity: 0.42;
+      transform: translate3d(2%, -1%, 0) rotate(-11deg);
+    }
+  }
+
+  .sj-ken-burns {
+    animation: sj-ken-burns 22s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .sj-ember {
+    animation: sj-ember-float var(--ember-dur, 9s) var(--ease-elegant) var(--ember-delay, 0s) infinite;
+    will-change: transform, opacity;
+  }
+
+  .sj-light-ray {
+    animation: sj-light-ray 11s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .text-gold-shimmer {
+    background-image: linear-gradient(
+      110deg,
+      #d4b98a 0%,
+      #f6e5c5 38%,
+      #fff8eb 50%,
+      #d4b98a 62%,
+      #b89358 100%
+    );
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sj-gold-shimmer 7s linear infinite;
+  }
+
+  .sj-reveal[data-reveal="hidden"][data-variant="arch-reveal"] {
+    transition: none !important;
+    opacity: 0;
+    transform: scale(1.09);
+    clip-path: inset(16% 10% 0% 10% round 999px 999px 12px 12px);
+  }
+
+  .sj-reveal[data-reveal="visible"][data-variant="arch-reveal"] {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0% 0% 0% 0% round 0px);
+    transition:
+      opacity 950ms var(--ease-silk),
+      transform 1150ms var(--ease-silk),
+      clip-path 1200ms var(--ease-silk);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .sj-curtain-left {
+    animation: sj-curtain-left 1050ms var(--ease-silk) forwards;
+  }
+
+  .sj-curtain-right {
+    animation: sj-curtain-right 1050ms var(--ease-silk) forwards;
+  }
+
+  .sj-curtain-emblem {
+    animation: sj-curtain-emblem 950ms var(--ease-silk) forwards;
+  }
+
+  .sj-route-silk {
+    animation: sj-route-silk 520ms var(--ease-silk) forwards;
+  }
+
+  .sj-page-arrive {
+    animation: sj-page-arrive 480ms var(--ease-elegant) both;
+  }
+
+  .hero-curtain {
+    animation: sj-curtain-out 920ms var(--ease-elegant) forwards;
+  }
+
+  .scroll-cue-dot {
+    animation: sj-scroll-cue 2.1s var(--ease-elegant) infinite;
+  }
+
+  /*
+   * Scroll-triggered reveals:
+   * CRITICAL: `transition: none` on [data-reveal="hidden"] ensures off-screen
+   * arming is instantaneous (0ms) and never stalls at opacity: 1.
+   * Transition runs ONLY when flipping from hidden -> visible.
+   */
+  .sj-reveal[data-reveal="hidden"] {
+    transition: none !important;
+    opacity: 0;
+    transform: translateY(42px);
+  }
+
+  .sj-reveal[data-reveal="hidden"][data-variant="mask-image"] {
+    transition: none !important;
+    opacity: 0;
+    transform: scale(1.08) translateY(20px);
+    clip-path: inset(18% 0 0 0);
+  }
+
+  .sj-reveal[data-reveal="hidden"][data-variant="scale-in"] {
+    transition: none !important;
+    opacity: 0;
+    transform: scale(0.93) translateY(26px);
+  }
+
+  .sj-reveal[data-reveal="hidden"][data-variant="slide-left"] {
+    transition: none !important;
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+
+  .sj-reveal[data-reveal="hidden"][data-variant="slide-right"] {
+    transition: none !important;
+    opacity: 0;
+    transform: translateX(36px);
+  }
+
+  .sj-reveal[data-reveal="visible"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0% 0 0 0);
+    transition:
+      opacity 860ms var(--ease-elegant),
+      transform 940ms var(--ease-elegant),
+      clip-path 1050ms var(--ease-elegant);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+/* Animated editorial nav underline (CSS-only) */
+.nav-link-editorial {
+  position: relative;
+}
+
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: 0.55rem;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-burgundy));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 340ms var(--ease-elegant);
+}
+
+.nav-link-editorial:hover::after,
+.nav-link-editorial:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.card-lift {
+  transition:
+    transform var(--duration-base) var(--ease-elegant),
+    box-shadow var(--duration-base) var(--ease-elegant),
+    border-color var(--duration-base) var(--ease-elegant),
+    background-color var(--duration-base) var(--ease-elegant);
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+}
+
+/* Silk light-sheen sweep on primary luxury buttons */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgb(255 247 232 / 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  transition: transform 680ms var(--ease-silk);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::before {
+  transform: translateX(130%);
+}
+
+/* Editorial lightbox dialog transitions */
+.sj-lightbox {
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 280ms var(--ease-elegant),
+    transform 320ms var(--ease-elegant),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+
+.sj-lightbox[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@starting-style {
+  .sj-lightbox[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.sj-lightbox::backdrop {
+  background: rgb(20 6 10 / 0.88);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition:
+    opacity 280ms var(--ease-elegant),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+
+.sj-lightbox[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .sj-lightbox[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media print {
+  .sj-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY — respect reduced-motion preferences
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
